@@ -154,11 +154,11 @@ def find_graph_script(package, function_name):
     return found[0]
 
 
-def find_receive_tick_entry(package):
+def find_receive_tick_entry(package, graph_ref=2):
     """Find the entrypoint argument passed from ReceiveTick into the Ubergraph."""
     _, size, start = package.export_entry("ReceiveTick")
     payload = bytes(package.exports[start:start + size])
-    prefix = bytes.fromhex("46020000001d")
+    prefix = pack("BiB", 0x46, graph_ref, 0x1d)
     suffix = bytes.fromhex("16040b53")
     matches = []
     for at in range(len(payload)):

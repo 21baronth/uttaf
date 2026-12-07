@@ -1,4 +1,4 @@
-"""Chain flashlight C and Ctrl+T handling into the existing player Tick."""
+"""Handle the flashlight toggle and the on-foot test spawn."""
 import struct
 
 from BlueprintKit import Graph, SELF, import_native, integer, scalar
@@ -52,6 +52,27 @@ def visit_active_lights(graph, action):
     graph.label("active_lights_done")
 
 
+def input_key(package, name):
+    structure = raw(pack("i", package.ref("Key")), 8)
+    return op(0x2f, structure, raw(pack("i", 32)), op(0x21, raw(package.fname(name), 12)), op(0x30))
+
+
+def patch_toggle(package):
+    script_at = find_graph_script(package, "ExecuteUbergraph_CONT_Hero")
+    controller = Graph(package, "CONT_Hero", script_at, class_ref(package, "CONT_Hero_C"))
+    tick_argument, original_tick_entry = find_receive_tick_entry(package, controller.graph_ref)
+    import_native(package, controller.name, [], [
+        ("WasInputKeyJustPressed", "PlayerController"), *ACTIVE_LIGHT_FUNCTIONS,
+    ], defaults=["KismetArrayLibrary"])
+    package.append_names(["L", "StartProcess"])
+    controller.branch("continue", controller.on(SELF, "WasInputKeyJustPressed", input_key(package, "L")))
+    visit_active_lights(controller, lambda actor: context(package, actor, virtual_call(package, "StartProcess")))
+    controller.label("continue")
+    controller.emit(jump(original_tick_entry))
+    struct.pack_into("<i", package.exports, tick_argument, controller.end)
+    controller.finish()
+
+
 def patch_hotkey(package):
     script_at = find_graph_script(package, "ExecuteUbergraph_BP_Hero")
     tick_argument, original_tick_entry = find_receive_tick_entry(package)
@@ -61,16 +82,13 @@ def patch_hotkey(package):
         ("GetPlayerPawn", "GameplayStatics"), ("GetActorForwardVector", "Actor"),
         ("BeginDeferredActorSpawnFromClass", "GameplayStatics"), ("FinishSpawningActor", "GameplayStatics"),
         ("LoadClassAsset_Blocking", "KismetSystemLibrary"), ("BooleanOR", "KismetMathLibrary"),
-        *ACTIVE_LIGHT_FUNCTIONS,
     ])
     controller_name, item_name, transform_name = "FlashlightController", "FlashlightActor", "FlashlightTransform"
-    package.append_names([controller_name, item_name, transform_name, "T", "C",
-                          "LeftControl", "RightControl", "StartProcess"])
+    package.append_names([controller_name, item_name, transform_name, "T", "LeftControl", "RightControl"])
     pc, item, transform = (hero.local(name) for name in (controller_name, item_name, transform_name))
 
     def key(name):
-        structure = raw(pack("i", package.ref("Key")), 8)
-        return op(0x2f, structure, raw(pack("i", 32)), op(0x21, raw(package.fname(name), 12)), op(0x30))
+        return input_key(package, name)
 
     is_pressed = hero.on(pc, "WasInputKeyJustPressed", key("T"))
     control = hero.call("BooleanOR", hero.on(pc, "IsInputKeyDown", key("LeftControl")),
@@ -89,9 +107,6 @@ def patch_hotkey(package):
     hero.emit(op(0x5F, pc, hero.call("GetPlayerController", SELF, integer(0))))
     hero.branch("continue",valid)
     hero.branch("continue",owned)
-    hero.branch("spawn_check", hero.on(pc, "WasInputKeyJustPressed", key("C")))
-    visit_active_lights(hero, lambda actor: context(package, actor, virtual_call(package, "StartProcess")))
-    hero.label("spawn_check")
     hero.branch("continue",is_pressed)
     hero.branch("continue",control)
     valid_item = hero.call("IsValid", item)

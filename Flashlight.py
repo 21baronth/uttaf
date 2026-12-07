@@ -1,9 +1,9 @@
 """Cook the consumable flashlight item and its weighted flare-pool entry."""
 import struct
 
-from BlueprintKit import CORE, ENGINE, Graph, SELF, add_imports, integer, scalar
+from BlueprintKit import CORE, ENGINE, Graph, SELF, add_imports, import_native, integer, scalar
 from BytecodeDis import Dis
-from FlashlightInput import ACTIVE_LIGHT_FUNCTIONS, ACTIVE_TAG, patch_hotkey, visit_active_lights
+from FlashlightInput import ACTIVE_LIGHT_FUNCTIONS, ACTIVE_TAG, patch_hotkey, patch_toggle, visit_active_lights
 from GarageAppearance import boolean, byte
 from PakKit import (
     CookedBlueprint, context, disk_string, field,
@@ -19,8 +19,11 @@ BODY=ROOT+"Flare/Meshes/SM_Item_Flare"
 ITEM=ROOT+"Flare/ITEM_Flashlight"
 MESH=ROOT+"Flare/Meshes/SM_Item_Flashlight"
 HERO="UnderTheSandREDUX/Content/_HERO/BP_Hero"
+CONTROLLER="UnderTheSandREDUX/Content/_HERO/CONT_Hero"
 LOOT=ROOT+"_Work/FUNC_Items"
 BATTERY_SECONDS = 300.0
+SAVE_KEY = b"BaronFlashlightTime\0"
+MILLISECONDS_PER_SECOND = 1000.0
 PRICE_MULTIPLIER = 8
 FLASHLIGHT_SOURCE_HASHES = {
 'UnderTheSandREDUX/Content/_ITEMS/Flare/_ITEM_Flare_Parent.uasset': '0df05e6da8cadb4d7a876759ca3958f4e84d1a24cdf35709ea84ca48abb104e6',
@@ -124,6 +127,13 @@ def patch_item(p):
                    ("SetLifeSpan","Actor"),("GetLifeSpan","Actor"),("K2_DestroyActor","Actor"),
                    ("Greater_FloatFloat","KismetMathLibrary"),
                    ("SetSimulatePhysics","PrimitiveComponent"), *ACTIVE_LIGHT_FUNCTIONS])
+    import_native(p, graph_name, ["BlueprintMapLibrary"], [
+        ("Map_Add", "BlueprintMapLibrary"), ("Map_Find", "BlueprintMapLibrary"),
+        ("FTrunc", "KismetMathLibrary"), ("Multiply_FloatFloat", "KismetMathLibrary"),
+        ("Divide_FloatFloat", "KismetMathLibrary"), ("Greater_IntInt", "KismetMathLibrary"),
+        ("LessEqual_IntInt", "KismetMathLibrary"), ("Abs_Int", "KismetMathLibrary"),
+        ("Conv_IntToFloat", "KismetMathLibrary"), ("Subtract_IntInt", "KismetMathLibrary"),
+    ], defaults=["BlueprintMapLibrary"])
     # Source Blueprint names and field indices are redirected, not changed in stock.
     at,vm,disk=graph(p,graph_name)
     owner=14
@@ -133,48 +143,95 @@ def patch_item(p):
     cam=math(p,"GetPlayerCameraManager",SELF,integer(0))
     rows=statements(p,at,disk)
     g=Graph(p,"ITEM_Flashlight",at,owner)
-    # Reuse stock graph locals of their original types, unused by the flashlight path.
     enabled="FlashlightEnabled"
     remaining="FlashlightRemaining"
-    p.append_names([enabled,remaining])
-    g.declarations=[g.declare_bool(enabled),g.declare(remaining,"FloatProperty",4)]
-    def setbool(name,value):
-        return op(0x14,g.local(name),boolean(value))
+    saved="FlashlightSavedMilliseconds"
+    found="FlashlightSaveFound"
+    g.declarations = [g.declare_bool(enabled), g.declare(remaining, "FloatProperty", 4),
+                      g.declare(saved, "IntProperty", 4), g.declare_bool(found)]
+    params = member(p, "Parameters_Current", p.ref("__ITEM_Parent_C"))
+    save_key = op(0x1f, raw(SAVE_KEY))
+    map_library = g.object("Default__BlueprintMapLibrary")
+    duration = g.local(remaining)
+    save_value = g.local(saved)
+    milliseconds = g.call("FTrunc", g.call("Multiply_FloatFloat", duration, scalar(MILLISECONDS_PER_SECOND)))
+
+    def record_time(value):
+        return g.on(map_library, "Map_Add", params, save_key, value)
+
+    def set_enabled(value):
+        return op(0x14, g.local(enabled), value)
+
+    def hide_body():
+        return (on(p, mesh, "SetSimulatePhysics", boolean(False))
+                + on(p, mesh, "SetCollisionEnabled", byte(0))
+                + native(p, "SetActorEnableCollision", boolean(False))
+                + native(p, "HideInteractiveZones")
+                + on(p, mesh, "SetVisibility", boolean(False), boolean(False)))
+
     g.label("use")
     g.branch("exit", member(p, "InHand", p.ref("__ITEM_Parent_C")))
     # Use the stock detach path to clear the selected toolbar slot.
     g.emit(virt(p, "DetachFromHand", boolean(False)))
     visit_active_lights(g, lambda actor: g.on(actor, "K2_DestroyActor"))
-    # Only this consumed actor remains as the camera-following beam.
-    g.emit(op(0x31, member(p, "Tags", p.ref("Actor")), fname(p, ACTIVE_TAG), op(0x32)))
-    g.emit(on(p,mesh,"SetSimulatePhysics",boolean(False))+on(p,mesh,"SetCollisionEnabled",byte(0))+native(p,"SetActorEnableCollision",boolean(False)))
-    g.emit(native(p,"HideInteractiveZones"))
-    g.emit(op(0x14,active,boolean(True))+on(p,mesh,"SetVisibility",boolean(False),boolean(False)))
     g.emit(virt(p,"SetParameterCurrent",op(0x1f,raw(b"FireTime\0")),integer(0),boolean(False),integer(0)))
-    g.emit(setbool(enabled, True)+g.assign(remaining, scalar(BATTERY_SECONDS)))
-    g.emit(on(p,light,"SetIntensity",scalar(40.0))+native(p,"SetLifeSpan",scalar(BATTERY_SECONDS)))
-    # Start the stock flare timer delegate, repurposed solely for camera tracking.
-    g.emit(copy_span(p,rows,0x61,0xad)+op(0x4d))
-    g.label("track")
-    g.branch("exit",active)
-    g.branch("exit",math(p,"IsValid",cam))
-    g.emit(native(p,"K2_TeleportTo",on(p,cam,"GetCameraLocation"),on(p,cam,"GetCameraRotation"))+op(0x4d))
-    g.label("failed")
-    g.emit(native(p,"K2_DestroyActor")+op(0x4d))
+    g.emit(set_enabled(boolean(True)) + g.assign(remaining, scalar(BATTERY_SECONDS)))
+    g.branch("start_beam")
+
     g.label("load")
     g.emit(copy_span(p,rows,0xdd7,0xe1d))
     zero=op(0x00,field(p,"CallFunc_GetParameterCurrent_IsZero",g.graph_ref,3))
-    g.emit(op(0x4f,zero)+native(p,"K2_DestroyActor")+op(0x4d))
-    # Called directly by the player's C input hook; no actor-side input poll.
+    g.branch("exit", zero)
+    g.emit(op(0x14, g.local(found), g.on(map_library, "Map_Find", params, save_key, save_value,
+                                        result=g.local_field(found))))
+    g.branch("discard", g.local(found))
+    abs_saved = g.call("Abs_Int", save_value)
+    g.branch("discard", g.call("Greater_IntInt", abs_saved, integer(0)))
+    g.branch("discard", g.call("LessEqual_IntInt", abs_saved, integer(int(BATTERY_SECONDS * MILLISECONDS_PER_SECOND))))
+    g.emit(set_enabled(g.call("Greater_IntInt", save_value, integer(0))))
+    g.emit(g.assign(remaining, g.call("Divide_FloatFloat", g.call("Conv_IntToFloat", abs_saved),
+                                      scalar(MILLISECONDS_PER_SECOND))))
+
+    g.label("start_beam")
+    # Only this consumed actor remains as the camera-following beam.
+    g.emit(op(0x31, member(p, "Tags", p.ref("Actor")), fname(p, ACTIVE_TAG), op(0x32)))
+    g.emit(hide_body() + op(0x14, active, boolean(True)))
+    g.branch("start_paused", g.local(enabled))
+    g.emit(on(p, light, "SetIntensity", scalar(40.0)) + native(p, "SetLifeSpan", duration))
+    g.emit(record_time(milliseconds))
+    g.branch("start_tracking")
+    g.label("start_paused")
+    g.emit(on(p, light, "SetIntensity", scalar(0.0)))
+    g.label("start_tracking")
+    # Start the stock flare timer delegate, repurposed solely for camera tracking.
+    g.emit(copy_span(p,rows,0x61,0xad)+op(0x4d))
+
+    g.label("track")
+    g.branch("exit",active)
+    g.branch("follow_camera", g.local(enabled))
+    g.emit(g.assign(remaining, native(p, "GetLifeSpan")))
+    g.emit(record_time(milliseconds))
+    g.label("follow_camera")
+    g.branch("exit",math(p,"IsValid",cam))
+    g.emit(native(p,"K2_TeleportTo",on(p,cam,"GetCameraLocation"),on(p,cam,"GetCameraRotation"))+op(0x4d))
+
+    g.label("discard")
+    # Older saves have no timer data. Let stock restoration finish before removal.
+    g.emit(hide_body() + on(p, light, "SetIntensity", scalar(0.0)) + native(p, "SetLifeSpan", scalar(0.1)) + op(0x4d))
+
     g.label("toggle")
     g.branch("exit",active)
     g.branch("switch_on",g.local(enabled))
     # Save the remaining duration before pausing the native lifespan.
     g.emit(g.assign(remaining,native(p,"GetLifeSpan")))
-    g.branch("failed",math(p,"Greater_FloatFloat",g.local(remaining),scalar(0.0)))
-    g.emit(native(p,"SetLifeSpan",scalar(0.0))+on(p,light,"SetIntensity",scalar(0.0))+setbool(enabled,False)+op(0x4d))
+    g.branch("exit", math(p, "Greater_FloatFloat", duration, scalar(0.0)))
+    g.emit(native(p, "SetLifeSpan", scalar(0.0)) + on(p, light, "SetIntensity", scalar(0.0))
+           + set_enabled(boolean(False)))
+    g.emit(record_time(g.call("Subtract_IntInt", integer(0), milliseconds)) + op(0x4d))
     g.label("switch_on")
-    g.emit(native(p,"SetLifeSpan",g.local(remaining))+on(p,light,"SetIntensity",scalar(40.0))+setbool(enabled,True)+op(0x4d))
+    g.emit(native(p, "SetLifeSpan", duration) + on(p, light, "SetIntensity", scalar(40.0))
+           + set_enabled(boolean(True)))
+    g.emit(record_time(milliseconds) + op(0x4d))
     g.label("exit")
     g.emit(op(0x4d))
     g.finish()
@@ -263,8 +320,11 @@ def build_flashlight(assets):
     struct.pack_into("<i", mesh.header, imports + 6 * 28 + 24, 3)
     struct.pack_into("<i", mesh.header, imports + 10 * 28 + 24, 3)
 
+    controller = package(assets, CONTROLLER)
+    patch_toggle(controller)
     return {
         **result(item, ITEM), **result(mesh, MESH),
         **build_flashlight_hotkey(assets),
+        **result(controller, CONTROLLER),
         **result(patch_loot(package(assets, LOOT)), LOOT),
     }

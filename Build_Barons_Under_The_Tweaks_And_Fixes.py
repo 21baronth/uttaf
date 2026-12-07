@@ -43,7 +43,7 @@ from VehicleHandling import (
 from VehicleTorque import SIERRA_PROFILES, STOCK_PROFILES, build_vehicle_torque
 
 
-VERSION = "1.23.0"
+VERSION = "1.23.1"
 MOD_NAME = "Baron's Under the Tweaks and Fixes"
 GAME_FOLDER = "UNDER the SAND"
 PROJECT = "UnderTheSandREDUX"
@@ -245,6 +245,7 @@ def required_hashes(enabled, engines, vehicles, spoilers, sierra, sierra_chassis
         hashes.update(TIRE_KIT_SOURCE_HASHES)
     if "flashlight" in enabled:
         hashes.update(FLASHLIGHT_SOURCE_HASHES)
+        hashes.update(package_entries(GARAGE_SOURCE_HASHES, WORKSHOP_CONTROLLER))
     if enabled & VEHICLE_TWEAKS:
         hashes.update(REVERSE_START_SOURCE_HASHES)
     if "battery_readout" in enabled:

@@ -1,4 +1,4 @@
-# Baron's Under the Tweaks and Fixes v1.23.0
+# Baron's Under the Tweaks and Fixes v1.23.1
 
 ## Tweak settings
 
@@ -130,7 +130,7 @@ The installer generates four physics materials from the game's stock tire materi
 
 ## Flashlight
 
-Pick up a flashlight normally and keep spares in the toolbar or store them as loose items. Select a flashlight and press **F** to consume it, clear its toolbar slot and start or refill the camera-following beam to five minutes. Press **C** on foot to switch the beam off or on. Time runs while the beam is on. Press **Ctrl+T** on foot to spawn a flashlight for testing. An active beam ends on save reload. Unused flashlights save like regular items.
+Pick up a flashlight normally and keep spares in the toolbar or store them as loose items. Select a flashlight and press **F** to consume it, clear its toolbar slot and start or refill the camera-following beam to five minutes. Press **L** to switch the beam off or on, either on foot or in a vehicle. Time runs while the beam is on. A saved game retains the remaining time and whether the beam was on. Press **Ctrl+T** on foot to spawn a flashlight for testing. Unused flashlights save like regular items. Older releases did not record the remaining time, so an already-consumed flashlight from one of those saves may need to be replaced.
 
 When roadside loot or a trader slot rolls the flare category, the odds are **10% flashlight, 30% blue flare, 30% green flare and 30% red flare**. A fresh flashlight's base price is **4,000**, eight times the **500** base price of a regular flare. Prices use the game's normal trader rules.
 
@@ -192,7 +192,7 @@ The pause menu shows the current trip's tunnel count and the highest count reach
 ## Install
 
 1. Close the game and extract this ZIP to a folder.
-2. With Python 3.9 or later installed, run `Install.cmd`. The installer locates the Steam library and builds `UnderTheSand_BaronsUnderTheTweaksAndFixes_v1.23.0_1_P.pak` from your selected tweaks and game files.
+2. With Python 3.9 or later installed, run `Install.cmd`. The installer locates the Steam library and builds `UnderTheSand_BaronsUnderTheTweaksAndFixes_v1.23.1_1_P.pak` from your selected tweaks and game files.
 
 If Steam detection fails, drag the `UNDER the SAND` game folder onto `Install.cmd`, or pass it as the first argument from Command Prompt. The installer checks the original cooked asset hashes for Windows Steam build `24481784`.
 
@@ -204,7 +204,7 @@ Keep the original filenames to preserve load priority. Use the compatibility PAK
 
 | Playing with | PAKs to use |
 |---|---|
-| Baron's only | Baron's `v1.23.0_1_P.pak` |
+| Baron's only | Baron's `v1.23.1_1_P.pak` |
 | SIERRA only | The SIERRA vehicle PAK |
 | Both mods | Both main PAKs and the `SIERRA_Compat` PAK when generated |
 
