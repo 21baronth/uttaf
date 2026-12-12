@@ -33,31 +33,60 @@
 - The outdoor parking area uses the garage’s original concrete slabs, with the rear corner filled in and the patio edge extended.
 
 ### Engine Balance
-- Each engine has its own tuning profile. Power / acceleration / endurance / fuel use / oil use. Speeds are gearing targets.
-VRUM-421 — 0.95 / 0.85 / 1.02 / 0.80 / 0.88 · 110 mph · Fuel economy and light trips.
-VRUM-470 — 1.04 / 0.94 / 1.07 / 0.92 / 0.80 · 120 mph · Long-distance touring.
-VRUM-550 — 1.18 / 0.87 / 1.18 / 1.08 / 0.98 · 115 mph · Durable workhorse.
-VRUM-550M — 1.13 / 1.10 / 0.91 / 1.02 / 1.03 · 135 mph · Responsive highway cruiser.
-SATAMA 300 — 1.23 / 1.16 / 0.81 / 1.22 / 1.16 · 128 mph · Quick launches.
-SATAMA 500 — 1.40 / 1.01 / 0.96 / 1.33 / 1.15 · 140 mph · Heavy, fast hauling.
-SATAMA 600 — 1.47 / 1.05 / 0.79 / 1.50 / 1.32 · 160 mph · Top-speed builds.
+
+Multipliers are relative to stock (1.00). Speeds are gearing targets.
+
+| Engine | Power | Acceleration | Endurance | Fuel use | Oil use | Target (mph) | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VRUM-421 | 0.95 | 0.85 | 1.02 | 0.80 | 0.88 | 110 | Fuel economy and light trips. |
+| VRUM-470 | 1.04 | 0.94 | 1.07 | 0.92 | 0.80 | 120 | Long-distance touring. |
+| VRUM-550 | 1.18 | 0.87 | 1.18 | 1.08 | 0.98 | 115 | Durable workhorse. |
+| VRUM-550M | 1.13 | 1.10 | 0.91 | 1.02 | 1.03 | 135 | Responsive highway cruiser. |
+| SATAMA 300 | 1.23 | 1.16 | 0.81 | 1.22 | 1.16 | 128 | Quick launches. |
+| SATAMA 500 | 1.40 | 1.01 | 0.96 | 1.33 | 1.15 | 140 | Heavy, fast hauling. |
+| SATAMA 600 | 1.47 | 1.05 | 0.79 | 1.50 | 1.32 | 160 | Top-speed builds. |
 
 ### Vehicle Handling
-- Spring strength, shock absorption, brake pressure, and wheel travel are listed front/rear. Forward torque increases from the launch percentage to full torque at the listed speed.
-Badger — Springs 76/72, shocks 4/4, brakes 94/73, travel 10/10 cm. Center of mass 4 cm lower. Launch torque 65% → full at 42 mph.
-Buffalo — Springs 156/153, shocks 8/8, brakes 64/33, travel 12/12 cm. Center of mass 8 cm rearward and 6 cm lower. Steering gain 0.10 → 0.14 at the 100 speed point. Launch torque 78% → full at 35 mph.
-Rhino — Springs 124/115, shocks 9/8, brakes 92/68, travel 15/15 cm. Center of mass 8 cm lower. Launch torque 82% → full at 30 mph.
-C0-BR4 — Springs 116/112, shocks 9/9, brakes 98/72, travel 12/12 cm. Center of mass 2 cm lower. Launch torque 35% → full at 65 mph.
-Varan — Springs 180/170, shocks 9/9, brakes 95/72, travel 10/10 cm. Center of mass 4 cm lower. Launch torque 58% → full at 50 mph.
-Sparrow — Springs 158/152, shocks 9/8, brakes 94/68, travel 9/9 cm. Center of mass 12 cm rearward and 7 cm lower. Steering gain 0.25 → 0.20 at the 100 speed point. Launch torque 55% → full at 48 mph.
-Bear — Springs 150/140, shocks 8/8, brakes 95/73, travel 10/11 cm. Center of mass 12 cm rearward and 8 cm lower. Front steering limit 15° → 18°. Launch torque 88% → full at 30 mph.
-Hamster — Springs 180/165, shocks 10/11, brakes 88/70, travel 11/9 cm. Center of mass 35 cm rearward and 13 cm lower to reduce rear lift under braking. Steering tapers at higher speeds to reduce rollover. Launch torque 74% → full at 38 mph.
-Sierra ’98 — Springs 145/140, shocks 8.5/8.3, brakes 63/28, travel 11/12 cm. Center of mass 5 cm rearward and 3 cm lower. Launch torque 80% → full at 38 mph.
-Sierra ’99 — Springs 149/148, shocks 8.5/8.6, brakes 65/31, travel 11/11 cm. Center of mass 7 cm rearward and 4 cm lower. Launch torque 76% → full at 42 mph.
+
+Paired values are front/rear.
+
+| Vehicle | Springs | Shock absorption | Brake pressure | Wheel travel (cm) | Center-of-mass offset |
+| --- | --- | --- | --- | --- | --- |
+| Badger | 76/72 | 4/4 | 94/73 | 10/10 | 4 cm lower |
+| Buffalo | 156/153 | 8/8 | 64/33 | 12/12 | 8 cm rearward and 6 cm lower |
+| Rhino | 124/115 | 9/8 | 92/68 | 15/15 | 8 cm lower |
+| C0-BR4 | 116/112 | 9/9 | 98/72 | 12/12 | 2 cm lower |
+| Varan | 180/170 | 9/9 | 95/72 | 10/10 | 4 cm lower |
+| Sparrow | 158/152 | 9/8 | 94/68 | 9/9 | 12 cm rearward and 7 cm lower |
+| Bear | 150/140 | 8/8 | 95/73 | 10/11 | 12 cm rearward and 8 cm lower |
+| Hamster | 180/165 | 10/11 | 88/70 | 11/9 | 35 cm rearward and 13 cm lower |
+| Sierra ’98 | 145/140 | 8.5/8.3 | 63/28 | 11/12 | 5 cm rearward and 3 cm lower |
+| Sierra ’99 | 149/148 | 8.5/8.6 | 65/31 | 11/11 | 7 cm rearward and 4 cm lower |
+
+Forward torque increases from the launch percentage to full torque at the listed speed.
+
+| Vehicle | Launch torque | Full torque at (mph) | Handling notes |
+| --- | --- | --- | --- |
+| Badger | 65% | 42 | — |
+| Buffalo | 78% | 35 | Steering gain 0.10 → 0.14 at the 100 speed point. |
+| Rhino | 82% | 30 | — |
+| C0-BR4 | 35% | 65 | — |
+| Varan | 58% | 50 | — |
+| Sparrow | 55% | 48 | Steering gain 0.25 → 0.20 at the 100 speed point. |
+| Bear | 88% | 30 | Front steering limit 15° → 18°. |
+| Hamster | 74% | 38 | to reduce rear lift under braking. Steering tapers at higher speeds to reduce rollover. |
+| Sierra ’98 | 80% | 38 | — |
+| Sierra ’99 | 76% | 42 | — |
 
 ### Tires
-Road tires — On asphalt, +8% grip and −10% wear. On sand and dirt, −12% grip and +15% wear.
-Off-road tires — On asphalt, −5% grip and +10% wear. On sand and dirt, +10% grip and −10% wear.
+
+Changes are relative to stock.
+
+| Tire | Asphalt grip | Asphalt wear | Sand/dirt grip | Sand/dirt wear |
+| --- | --- | --- | --- | --- |
+| Road tires | +8% | −10% | −12% | +15% |
+| Off-road tires | −5% | +10% | +10% | −10% |
+
 - New Tire Patching Kit. Hold the kit, aim at a tire with 1–69 durability, and press E. Each use spends one charge and restores one durability point, up to 70/100.
 - Both trader layouts stock a Tire Patching Kit. Roadside Repair Tools spawns have a 50% chance to become a Tire Patching Kit.
 
