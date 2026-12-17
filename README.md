@@ -1,0 +1,148 @@
+# Under the Tweaks and Fixes · v2.0.0-beta15.1
+
+Unofficial community mod by 21baronth for **UNDER the SAND · Update 36 · Steam Windows build 27473603**.
+
+Customize the garage, vehicle handling and roadside repairs. Update 36 restores the current garage layout and menu date alongside the UTTAF changes.
+
+[**PAK**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak) · [**Windows installer**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/uttaf_v2.0.0-beta15.1_Installer.zip) · [Mod Hub](https://21baronth.github.io/utsmods/) · [Screenshots and guide](https://21baronth.github.io/utsmods/tweaks-and-fixes.html) · [Report a bug](https://21baronth.github.io/utsmods/report.html)
+
+Read [IndieMax’s Modding Policy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895) and our [policy notice](MODDING_POLICY.md) before using or distributing mods. A purchased copy of the game is required.
+
+## Installation
+
+1. Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Choose one download.
+2. **Installer** · Extract the whole ZIP, run Install.cmd and confirm the game folder. The installer backs up recognized older versions.
+3. **Manual** · Move earlier versions of this mod outside UnderTheSandREDUX/Content/Paks. Copy UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak there without renaming it.
+
+Install UTTAF before the SIERRA 1.1.1 installer. Run that installer again if you change UTTAF. Standalone Trailer Carryover replaces shared files and should be kept separate.
+
+## Features
+
+### Control Remapping
+- Open Settings → Keyboard to change your key bindings.
+
+### Driving And Dashboard
+- You can start the engine by pressing reverse. Remapped input works too.
+- Opening a cabin door turns on the factory ceiling light when available. The light goes out when all cabin doors are closed, unless you switched it on manually.
+- On supported dashboards, the oil, battery, coolant, and engine-condition lights blink when the value is above zero and below 20%. The light stays solid at zero or when the part is missing. It goes out at 20% or above.
+
+### Battery System
+- Batteries show their charge on a 0–14 scale.
+- Installed batteries use 0.25 percentage points per minute, including while the engine is running.
+- Lights add to the base drain. Headlights add 1.75 points/min, auxiliary lights 2.00, the factory cabin light 0.25, hazards 0.15, and brake and reverse lights 0.10 each. With the engine off and headlights on, total drain is 2 points/min, or 0.28 on the 0–14 display.
+- Running engines recharge at 1 point/min at idle, 2 at 1,500 RPM, 4 at 2,500 RPM, and 5 at 3,000 RPM before subtracting active loads.
+- Detached batteries keep their charge.
+- When the game generates a battery as loot, the starting-charge roll is 10% low (1–3/14), 65% medium (4–10/14), or 25% high (11–14/14).
+
+### Trailers
+- If you finish a trip with a trailer hitched, it comes back beside the blue container in the garage.
+- Improved trailer stability and suspension.
+- The hitch lets the trailer pivot left and right while keeping its original pitch and roll limits.
+- Held items recognize contact with trailers.
+
+### Home Garage
+- You can use the engine hoist in the garage to display a spare engine.
+- The steering-wheel display in the back stores 14 wheels.
+- The tire racks hold 45 tires.
+- Appearance editor. Interact with the framed picture beside the spawn bed to preview changes to gender, head, hair, eyebrows, and beard. Use the Gear arrows to try outfits, including the Trader outfit.
+- When you return home, the last-driven vehicle takes the indoor bay if there is space. If another vehicle is already inside, the game tries to move it to a free outdoor bay first. If all outdoor bays are occupied, it skips the final move into the garage.
+- The outdoor parking area uses the garage’s original concrete slabs, with the rear corner filled in and the patio edge extended.
+
+### Engine Balance
+
+Multipliers are relative to stock (1.00). Speeds are gearing targets.
+
+| Engine | Power | Acceleration | Endurance | Fuel use | Oil use | Target (mph) | Role |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VRUM-421 | 0.95 | 0.85 | 1.02 | 0.80 | 0.88 | 110 | Fuel economy and light trips. |
+| VRUM-470 | 1.04 | 0.94 | 1.07 | 0.92 | 0.80 | 120 | Long-distance touring. |
+| VRUM-550 | 1.18 | 0.87 | 1.18 | 1.08 | 0.98 | 115 | Durable workhorse. |
+| VRUM-550M | 1.13 | 1.10 | 0.91 | 1.02 | 1.03 | 135 | Responsive highway cruiser. |
+| SATAMA 300 | 1.23 | 1.16 | 0.81 | 1.22 | 1.16 | 128 | Quick launches. |
+| SATAMA 500 | 1.40 | 1.01 | 0.96 | 1.33 | 1.15 | 140 | Heavy, fast hauling. |
+| SATAMA 600 | 1.47 | 1.05 | 0.79 | 1.50 | 1.32 | 160 | Top-speed builds. |
+
+### Vehicle Handling
+
+Paired values are front/rear.
+
+| Vehicle | Springs | Shock absorption | Brake pressure | Wheel travel (cm) | Center-of-mass offset |
+| --- | --- | --- | --- | --- | --- |
+| Badger | 76/72 | 4/4 | 94/73 | 10/10 | 4 cm lower |
+| Buffalo | 156/153 | 8/8 | 64/33 | 12/12 | 8 cm rearward and 6 cm lower |
+| Rhino | 124/115 | 9/8 | 92/68 | 15/15 | 8 cm lower |
+| C0-BR4 | 116/112 | 9/9 | 98/72 | 12/12 | 2 cm lower |
+| Varan | 180/170 | 9/9 | 95/72 | 10/10 | 4 cm lower |
+| Sparrow | 158/152 | 9/8 | 94/68 | 9/9 | 12 cm rearward and 7 cm lower |
+| Bear | 150/140 | 8/8 | 95/73 | 10/11 | 12 cm rearward and 8 cm lower |
+| Hamster | 180/165 | 10/11 | 88/70 | 11/9 | 35 cm rearward and 13 cm lower |
+| Sierra ’98 | 145/140 | 8.5/8.3 | 63/28 | 11/12 | 5 cm rearward and 3 cm lower |
+| Sierra ’99 | 149/148 | 8.5/8.6 | 65/31 | 11/11 | 7 cm rearward and 4 cm lower |
+
+Forward torque increases from the launch percentage to full torque at the listed speed.
+
+| Vehicle | Launch torque | Full torque at (mph) | Handling notes |
+| --- | --- | --- | --- |
+| Badger | 65% | 42 | — |
+| Buffalo | 78% | 35 | Steering gain 0.10 → 0.14 at the 100 speed point. |
+| Rhino | 82% | 30 | — |
+| C0-BR4 | 35% | 65 | — |
+| Varan | 58% | 50 | — |
+| Sparrow | 55% | 48 | Steering gain 0.25 → 0.20 at the 100 speed point. |
+| Bear | 88% | 30 | Front steering limit 15° → 18°. |
+| Hamster | 74% | 38 | to reduce rear lift under braking. Steering tapers at higher speeds to reduce rollover. |
+| Sierra ’98 | 80% | 38 | — |
+| Sierra ’99 | 76% | 42 | — |
+
+### Tires
+
+Changes are relative to stock.
+
+| Tire | Asphalt grip | Asphalt wear | Sand/dirt grip | Sand/dirt wear |
+| --- | --- | --- | --- | --- |
+| Road tires | +8% | −10% | −12% | +15% |
+| Off-road tires | −5% | +10% | +10% | −10% |
+
+- New Tire Patching Kit. Hold the kit, aim at a tire with 1–69 durability, and press E. Each use spends one charge and restores one durability point, up to 70/100.
+- Both trader layouts stock a Tire Patching Kit. Roadside Repair Tools spawns have a 50% chance to become a Tire Patching Kit.
+
+### Flashlight
+- Select a flashlight and press F to consume it and fill the beam timer to five minutes. Press L to switch it on or off, on foot or in a vehicle.
+- Time only runs while the beam is on. Saving keeps the remaining time and whether the beam was on.
+- When roadside loot or a trader slot rolls the flare category, the odds are 10% flashlight, 30% blue flare, 30% green flare, and 30% red flare.
+- A fresh flashlight has a base price of 4,000, eight times the price of a regular flare.
+
+### Vehicle Spawns
+- The Sierra ’98, Sierra ’99, Outback, and Huntress can appear at natural vehicle spawn points. Random selection skips vehicles already discovered in your save and supported mod vehicles already present in the world.
+- Before spawning a vehicle, the game checks for another vehicle within 6 metres horizontally of the spawn point. If the point is occupied or the game cannot find a collision-free placement, it skips the spawn.
+- Vehicle mods can use one of 16 predefined registration slots to join the spawn pool.
+
+### Other Fixes
+- Improved the collision boxes on nine stock spoiler meshes, including their blades, mounts, and end plates.
+- Fixed the tracking of both the current trip’s tunnel count and your best single-trip record for that save. Returning home resets the trip count and keeps the record.
+- Fixed the cassette credit for The Top One Percent – Late Night Luxury Part 1, matching the printed label.
+- If an item stays in your hand while its inventory slot is empty, press Q or your configured Drop control to release it.
+- Disabled the extra wheel collision while holding a rim with a tire mounted to reduce the chance of pushing a parked vehicle.
+
+## Combining all five mods
+
+Only for UTTAF Beta 15.1, SIERRA 1.1.1 with its UTTAF compatibility file, Road Rituals 0.9.2, Wagon 0.3.11 with the UTTAFBeta14or15 return file, and Kangaroo 0.5.1 together. After installing those five, place the [combined compatibility PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak) in Paks. It combines changes to the cat interactions and vehicle return logic. Remove the combined PAK before changing this set. Other combinations can conflict.
+
+## Testing and rollback
+
+An isolated game session loaded and wrote a test save with this mod. The complete five-mod setup loaded and saved three test profiles across restarts. These checks do not cover every interaction, full road trips or all combinations.
+
+To roll back, close the game, move the new files out of Paks and restore the previous mods and matching save together. Avoid loading your only save without its required mods.
+
+## SHA-256 checksums
+
+- UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak  
+  7b7ea978063d2ad7d9ff1e1912d1fb34712613cafa5a2d727ec7b23676254e2d
+- uttaf_v2.0.0-beta15.1_Installer.zip  
+  a25b6c0e4ea227bcb56c16e186305990b0651757c62c5a8478ae6a1a960f2b61
+- UnderTheSand_BaronCombined_v36.1_35_P.pak  
+  54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8
+
+## Credits
+
+UNDER the SAND belongs to IndieMax. Mod design by Baron, with implementation and testing assistance from OpenAI Codex. Third-party model and texture rights remain with their owners.
