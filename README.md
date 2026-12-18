@@ -2,11 +2,23 @@
 
 Unofficial community mod by 21baronth for **UNDER the SAND · Update 36 · Steam Windows build 27473603**.
 
-Customize the garage, vehicle handling and roadside repairs. Update 36 restores the current garage layout and menu date alongside the UTTAF changes.
+**Under the Tweaks and Fixes (UTTAF)** is the recommended foundation for Baron’s mods. It fixes everyday problems in UNDER the SAND and improves how you prepare your vehicle, drive, tow and return home. You can use it on its own or alongside the rest of the collection.
 
 [**PAK**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak) · [**Windows installer**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/uttaf_v2.0.0-beta15.1_Installer.zip) · [Mod Hub](https://21baronth.github.io/utsmods/) · [Screenshots and guide](https://21baronth.github.io/utsmods/tweaks-and-fixes.html) · [Report a bug](https://21baronth.github.io/utsmods/report.html)
 
 Read [IndieMax’s Modding Policy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895) and our [policy notice](MODDING_POLICY.md) before using or distributing mods. A purchased copy of the game is required.
+
+## Why start with UTTAF?
+
+Even with the original vehicles, UTTAF gives you more control over a trip. Remap your keys, choose an engine for fuel economy or hauling, and fit tires for asphalt or sand. On the road, dashboard lights warn you when a part needs attention. You can patch a worn tire, check your battery charge and bring a hitched trailer home.
+
+If an item gets stuck in your hand, use the Drop key to release it. Carrying a wheel is less likely to push a parked car. When you return home, the trip’s tunnel count resets and your best record stays in your save.
+
+## How UTTAF supports other mods
+
+With [SIERRA](https://21baronth.github.io/utsmods/sierra.html) or [Wagon](https://21baronth.github.io/utsmods/wagon.html) installed, you can find their vehicles at the game’s usual roadside spawn points. UTTAF skips occupied spots and vehicles you have already discovered. Mod authors can register vehicles in 16 available slots.
+
+The other four mods can run without UTTAF. If you use all five, the matching patches keep vehicle selection, [Kangaroo](https://21baronth.github.io/utsmods/kangaroo.html) parking and [Road Rituals](https://21baronth.github.io/utsmods/road-rituals.html) cat interactions working together. The installers choose these patches automatically.
 
 ## Installation
 
