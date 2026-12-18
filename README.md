@@ -16,13 +16,13 @@ If an item gets stuck in your hand, use the Drop key to release it. Carrying a w
 
 ## How UTTAF supports other mods
 
-With [SIERRA](https://21baronth.github.io/utsmods/sierra.html) or [Wagon](https://21baronth.github.io/utsmods/wagon.html) installed, you can find their vehicles at the game’s usual roadside spawn points. UTTAF skips occupied spots and vehicles you have already discovered. Mod authors can register vehicles in 16 available slots.
+With [Sierra](https://21baronth.github.io/utsmods/sierra.html) or [Wagon](https://21baronth.github.io/utsmods/wagon.html) installed, you can find their vehicles at the game’s usual roadside spawn points. UTTAF skips occupied spots and vehicles you have already discovered. Mod authors can register vehicles in 16 available slots.
 
 The other four mods can run without UTTAF. If you use all five, the matching patches keep vehicle selection, [Kangaroo](https://21baronth.github.io/utsmods/kangaroo.html) parking and [Road Rituals](https://21baronth.github.io/utsmods/road-rituals.html) cat interactions working together. The installers choose these patches automatically.
 
 ## Installation
 
-> **Compatibility warning** · With SIERRA or Wagon, add the matching patch for each. With all five, also add Combined. Missing or conflicting patches can affect pickups, returning home or cat interactions.
+> **Compatibility warning** · With Sierra or Wagon, add the matching patch for each. With all five, also add Combined. Missing or conflicting patches can affect pickups, returning home or cat interactions.
 
 Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Use one method.
 
@@ -34,15 +34,15 @@ Keep standalone Trailer Carryover separate from these mods.
 
 ## Manual compatibility PAKs
 
-- [SIERRA + UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · Use with SIERRA and UTTAF to keep both pickups compatible with vehicle changes.
-- [Wagon return · UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · Use with Wagon and UTTAF, even with SIERRA installed.
-- [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak) · Only for all five current mods. Keep SIERRA + UTTAF and Wagon return · UTTAF. Remove both separate Kangaroo patches.
+- [Sierra + UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.
+- [Wagon return · UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · Use with Wagon and UTTAF, even with Sierra installed.
+- [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak) · Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Remove both separate Kangaroo patches.
 
 ## Combining all five mods
 
-Use UTTAF Beta 15.1, SIERRA 1.1.1, Wagon 0.3.11, Kangaroo 0.5.1 and Road Rituals 0.9.2. Current installers handle the full set automatically. Manual installs require exactly three extra files alongside the five main PAKs.
+Use UTTAF Beta 15.1, Sierra 1.1.1, Wagon 0.3.11, Kangaroo 0.5.1 and Road Rituals 0.9.2. Current installers handle the full set automatically. Manual installs require exactly three extra files alongside the five main PAKs.
 
-[SIERRA + UTTAF PAK](https://github.com/21baronth/utssierra/releases/download/v1.1.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · [Wagon return · UTTAF PAK](https://github.com/21baronth/utswagon/releases/download/v0.3.11/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak)
+[Sierra + UTTAF PAK](https://github.com/21baronth/utssierra/releases/download/v1.1.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · [Wagon return · UTTAF PAK](https://github.com/21baronth/utswagon/releases/download/v0.3.11/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak)
 
 Remove Stock, Sierra104 and both separate Kangaroo patches when using the full set. Other versions or mods that override these files may conflict.
 
