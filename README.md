@@ -1,12 +1,22 @@
-# Under the Tweaks and Fixes · v2.0.0-beta15.1
+# Under the Tweaks and Fixes · v2.0.0-beta16
 
 Unofficial community mod by 21baronth for **UNDER the SAND · Update 36 · Steam Windows build 27473603**.
 
 **Under the Tweaks and Fixes (UTTAF)** is the recommended foundation for Baron’s mods. It fixes everyday problems in UNDER the SAND and improves how you prepare your vehicle, drive, tow and return home. You can use it on its own or alongside the rest of the collection.
 
-[**PAK**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak) · [**Windows installer**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/uttaf_v2.0.0-beta15.1_Installer.zip) · [Mod Hub](https://21baronth.github.io/utsmods/) · [Screenshots and guide](https://21baronth.github.io/utsmods/tweaks-and-fixes.html) · [Report a bug](https://21baronth.github.io/utsmods/report.html)
+[**PAK**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta16/UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta16_26_P.pak) · [**Windows installer**](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta16/uttaf_v2.0.0-beta16_Installer.zip) · [Mod Hub](https://21baronth.github.io/utsmods/) · [Screenshots and guide](https://21baronth.github.io/utsmods/tweaks-and-fixes.html) · [Report a bug](https://21baronth.github.io/utsmods/report.html)
 
 Read [IndieMax’s Modding Policy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895) and our [policy notice](MODDING_POLICY.md) before using or distributing mods. A purchased copy of the game is required.
+
+## What's new in Beta 16
+
+- **Ctrl+K** stops a running engine from the driver's seat. Use the usual ignition to restart.
+- **Ctrl+U** resets the extra rotation you applied to a grabbed object on foot.
+- **Ctrl+J** rights a tipped, stationary, unhitched trailer. Stand on foot, face the trailer within seven metres and clear the surrounding area. If the crosshair misses, the game checks for a visible trailer straight ahead. Unload loose cargo first.
+- **Spray cans** show the amount left. Aim at a paintable part to see how closely its color and metallic finish match the can. This percentage does not measure coverage.
+- **Returning home** opens an English cargo reminder. Choose No to go back and secure loose items. The warning appears even with an empty vehicle.
+
+Beta 16 keeps the dragged-item collision fix from Beta 15.2. Close the game and back up your saves. For manual upgrades, remove the old UTTAF main PAK and any standalone GrabFix PAK. Use Road Rituals 0.9.3 for the five-mod combination. Some compatible patch filenames still mention earlier betas.
 
 ## Why start with UTTAF?
 
@@ -36,15 +46,15 @@ Keep standalone Trailer Carryover separate from these mods.
 
 ## Manual compatibility PAKs
 
-- [Sierra + UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.
-- [Wagon return · UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · Use with Wagon and UTTAF, even with Sierra installed.
-- [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak) · Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Remove both separate Kangaroo patches.
+- [Sierra + UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta16/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.
+- [Wagon return · UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta16/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · Use with Wagon and UTTAF, even with Sierra installed.
+- [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta16/UnderTheSand_BaronCombined_v36.1_35_P.pak) · Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Remove both separate Kangaroo patches.
 
 ## Combining all five mods
 
-Use UTTAF Beta 15.1, Sierra 1.1.1, Wagon 0.3.11, Kangaroo 0.5.1 and Road Rituals 0.9.2. Current installers handle the full set automatically. Manual installs require exactly three extra files alongside the five main PAKs.
+Use UTTAF Beta 16, Sierra 1.1.1, Wagon 0.3.11, Kangaroo 0.5.1 and Road Rituals 0.9.3. Current installers handle the full set automatically. Manual installs require exactly three extra files alongside the five main PAKs.
 
-[Sierra + UTTAF PAK](https://github.com/21baronth/utssierra/releases/download/v1.1.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · [Wagon return · UTTAF PAK](https://github.com/21baronth/utswagon/releases/download/v0.3.11/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta15.1/UnderTheSand_BaronCombined_v36.1_35_P.pak)
+[Sierra + UTTAF PAK](https://github.com/21baronth/utssierra/releases/download/v1.1.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · [Wagon return · UTTAF PAK](https://github.com/21baronth/utswagon/releases/download/v0.3.11/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.0.0-beta16/UnderTheSand_BaronCombined_v36.1_35_P.pak)
 
 Remove Stock, Sierra104 and both separate Kangaroo patches when using the full set. Other versions or mods that override these files may conflict.
 
@@ -164,8 +174,8 @@ To roll back, close the game, move the new files out of Paks and restore the pre
 
 ## SHA-256 checksums
 
-- `UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta15.1_26_P.pak` · `7b7ea978063d2ad7d9ff1e1912d1fb34712613cafa5a2d727ec7b23676254e2d`
-- `uttaf_v2.0.0-beta15.1_Installer.zip` · `aefd93f47d83dfe8c288c05c109b40b088212c56cdf5e75ad812dfe59840c78c`
+- `UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.0.0-beta16_26_P.pak` · `a846248872570ee5368693d4073ce22a004bd982c5b88b989c4fecb49c881309`
+- `uttaf_v2.0.0-beta16_Installer.zip` · `1aa8500eaa9aa7839a5cfa35f0c489fb3bcedba295ef5cbfb118dc62b1279452`
 - `UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak` · `b059f56fe335be61362e02a0c375a6058f286cdcbd3efbdb982f9317ea7f3b86`
 - `UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak` · `5d41ca2a6db97ecd1a2303db22609c2c9bbb6adc9826fc5907901d87c69854ec`
 - `UnderTheSand_BaronCombined_v36.1_35_P.pak` · `54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8`
