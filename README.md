@@ -196,6 +196,8 @@ To roll back, close the game, move the new files out of Paks and restore the pre
 - `UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak` · `5d41ca2a6db97ecd1a2303db22609c2c9bbb6adc9826fc5907901d87c69854ec`
 - `UnderTheSand_BaronCombined_v36.1_35_P.pak` · `54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8`
 
+- `UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak` · `8cb034debd82a03b8084cfdf8fc7e244345f4301973083c03dfe38f0df1a513a`
+
 ## Credits
 
 UNDER the SAND belongs to IndieMax. Mod design by Baron, with implementation and testing assistance from OpenAI Codex (GPT-6). Third-party model and texture rights remain with their owners.
