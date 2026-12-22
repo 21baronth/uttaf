@@ -8,6 +8,14 @@ Unofficial community mod by 21baronth for **UNDER the SAND · Update 36 · Steam
 
 Read [IndieMax’s Modding Policy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895) and our [policy notice](MODDING_POLICY.md) before using or distributing mods. A purchased copy of the game is required.
 
+## Optional Vehicle Book integration · preview
+
+Vehicle Book 0.4 runs alongside the original UTTAF 2.17.1 PAK. The preview is a separate add-on. Install the other mods first, then run **Vehicle Book for UTTAF** outside the game and select your game folder. With the game closed, replace any older Book PAK with the generated PAK. Rebuild it after changing the shared HUD, windshield or factory mods. Road Rituals 1.0.1 is optional.
+
+On foot, press **N** to browse installed mod vehicles and trailers. Select **Spawn** near open ground or **Add to Discovered** for eligible vehicles. Stock vehicles are excluded. **B** stays with Road Rituals and **Ctrl + Shift + N** retains the original game action. Keep vehicle mods installed while a save uses them.
+
+Authors using Vehicle Workshop 0.30.1 preview can choose **UTTAF + Vehicle Book** for a portable PAK. It carries the vehicle and its registration without claiming a Ctrl shortcut or replacing shared game Blueprints. Restart the game after changing portable vehicles. The menu discovers their registrations automatically.
+
 ## What changed in 2.17.1
 
 Vehicles keep their battery charge inside the home garage and outside in the yard, even with the lights on. Each vehicle is checked separately. Normal drain resumes when it leaves the home area. A running engine can still recharge the battery.
