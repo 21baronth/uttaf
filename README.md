@@ -1,28 +1,34 @@
-# Under the Tweaks and Fixes · v2.17.1
+# Under the Tweaks and Fixes · v2.18.0
 
 Unofficial community mod by 21baronth for **UNDER the SAND · Update 36 · Steam Windows build 27473603**.
 
 **Under the Tweaks and Fixes (UTTAF)** is the recommended foundation for Baron’s mods. It fixes everyday problems in UNDER the SAND and improves how you prepare your vehicle, drive, tow and return home. You can use it on its own or alongside the rest of the collection.
 
-[**PAK**](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.17.1_26_P.pak) · [**Windows installer**](https://github.com/21baronth/uttaf/releases/download/v2.17.1/uttaf_v2.17.1_Installer.zip) · [Mod Hub](https://21baronth.github.io/utsmods/) · [Screenshots and guide](https://21baronth.github.io/utsmods/tweaks-and-fixes.html) · [Report a bug](https://21baronth.github.io/utsmods/report.html)
+[**PAK**](https://github.com/21baronth/uttaf/releases/download/v2.18.0/UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.18.0_26_P.pak) · [**Windows installer**](https://github.com/21baronth/uttaf/releases/download/v2.18.0/uttaf_v2.18.0_Installer.zip) · [Mod Hub](https://21baronth.github.io/utsmods/) · [Screenshots and guide](https://21baronth.github.io/utsmods/tweaks-and-fixes.html) · [Report a bug](https://21baronth.github.io/utsmods/report.html)
 
 Read [IndieMax’s Modding Policy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664895) and our [policy notice](MODDING_POLICY.md) before using or distributing mods. A purchased copy of the game is required.
 
-## Vehicle Book 0.4.0 · optional add-on
+## Vehicle Book 0.4.1 · optional add-on
 
-[Download Vehicle Book 0.4.0 for Windows](https://github.com/21baronth/uttaf/releases/tag/vehicle-book-v0.4.0) · [Creator kit and registration instructions](https://21baronth.github.io/utsmods/#vehicle-book)
+[Download Vehicle Book 0.4.1 for Windows](https://github.com/21baronth/uttaf/releases/download/v2.18.0/Vehicle-Book-for-UTTAF-Windows-0.4.1.zip) · [Creator kit and registration instructions](https://21baronth.github.io/utsmods/#vehicle-book)
 
-Keep the original UTTAF 2.17.1 PAK installed alongside Vehicle Book. Install the other mods first, then run **Vehicle Book for UTTAF** outside the game and select your game folder. With the game closed, replace any older Book PAK with the generated PAK. Rebuild it after changing the shared HUD, windshield or factory mods. Road Rituals 1.0.1 is optional.
+Keep the original UTTAF 2.18.0 PAK installed alongside Vehicle Book. Install the other mods first, then run **Vehicle Book for UTTAF** outside the game and select your game folder. With the game closed, replace any older Book PAK with the generated PAK. Rebuild it after changing the shared HUD, windshield or factory mods. Road Rituals 1.0.1 is optional.
 
 On foot, press **N** to browse installed mod vehicles and trailers. Select **Spawn** near open ground or **Add to Discovered** for eligible vehicles. Stock vehicles are excluded. **B** stays with Road Rituals and **Ctrl + Shift + N** retains the original game action. Keep vehicle mods installed while a save uses them.
 
 Authors using Vehicle Workshop 0.30.1 can choose **UTTAF + Vehicle Book** for a portable PAK. It carries the vehicle and its registration without claiming a Ctrl shortcut or replacing shared game Blueprints. Restart the game after changing portable vehicles. The menu discovers their registrations automatically.
 
+## What changed in 2.18.0
+
+- Maximum view distance uses 1.5 times Epic instead of 10 times. Some distant objects can appear later. All four lower settings are unchanged.
+- Vehicles other than the one you drive check camera zoom 10 times per game second instead of 100. The driven vehicle keeps the original rate. Frame rates vary by scene and hardware.
+- Optional Vehicle Book 0.4.1 recognizes both UTTAF 2.17.1 and 2.18.0. Use its Windows ZIP to regenerate your Book PAK.
+
 ## What changed in 2.17.1
 
 Vehicles keep their battery charge inside the home garage and outside in the yard, even with the lights on. Each vehicle is checked separately. Normal drain resumes when it leaves the home area. A running engine can still recharge the battery.
 
-This release follows Beta 17 and resumes semantic versioning.
+This version resumed semantic versioning after Beta 17.
 
 ## Beta 17 features
 
@@ -32,7 +38,7 @@ This release follows Beta 17 and resumes semantic versioning.
 - Missing vehicles can reappear at eligible roadside sites after discovery. The game checks occupied sites, active vehicles and saved vehicles before spawning replacements. Finding a model once does not guarantee it on the next trip.
 - The Sparrow stores six spare cassettes alongside the player. Gauge lighting follows the headlights. Car radio volume has a separate setting. Simplified Chinese menus use a fallback font.
 
-**Manual installs** need the [Kangaroo + UTTAF spare wheel PAK](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak) whenever UTTAF and Kangaroo are installed together. Keep it with all five mods. Update your installer from the [Mod Hub](https://21baronth.github.io/utsmods/) before adding more mods.
+**Manual installs** need the [Kangaroo + UTTAF spare wheel PAK](https://github.com/21baronth/uttaf/releases/download/v2.18.0/UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak) whenever UTTAF and Kangaroo are installed together. Keep it with all five mods. Update your installer from the [Mod Hub](https://21baronth.github.io/utsmods/) before adding more mods.
 
 ## Rebindable controls
 
@@ -66,7 +72,7 @@ The other four mods can run without UTTAF. If you use all five, the matching pat
 
 **In-game mod list and patch warnings** · The current installer includes the shared menu PAK and an offline repair app in `UnderTheSandREDUX/Content`. If a **PATCH WARNING** appears, choose **Exit & Fix Patches**. The app waits for the game to close, backs up conflicting patches and restores the required ones. Reopen the game after confirmation. With just the [menu PAK](https://21baronth.github.io/utsmods/downloads/UnderTheSand_BaronInstalledMods_40_P.pak), the button opens [Hub repair](https://21baronth.github.io/utsmods/?repair=1#web-install). Choose the game folder and review changes in desktop Chrome or Edge. Keep the original PAK names. Remove the menu PAK and BaronPatchRepair EXE with the last mod. The optional [Spawn Shortcuts PAK](https://21baronth.github.io/utsmods/addons/UnderTheSand_BaronSpawnShortcuts_41_P.pak) adds a guide to the pause menu. Place it in `UnderTheSandREDUX/Content/Paks`.
 
-> **Compatibility warning** · With Kangaroo, Sierra or Wagon, add the matching patch for each. With all five, also add Combined. Missing or conflicting patches can affect pickups, returning home or cat interactions.
+> **Compatibility warning** · With Kangaroo, Sierra or Wagon, add the matching patch for each. With all five, follow the four-patch list below. Missing or conflicting patches can affect pickups, returning home or cat interactions.
 
 Close the game and back up %LOCALAPPDATA%/UnderTheSandREDUX/Saved/SaveGames. Use one method.
 
@@ -78,17 +84,18 @@ Keep standalone Trailer Carryover separate from these mods.
 
 ## Manual compatibility PAKs
 
-- [Sierra + UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.
-- [Wagon return · UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · Use with Wagon and UTTAF, even with Sierra installed.
-- [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_BaronCombined_v36.1_35_P.pak) · Only for all five current mods. Keep Sierra + UTTAF and Wagon return · UTTAF. Remove the separate Wagon + Kangaroo and Road Rituals + Kangaroo patches. Keep the spare wheel patch.
-
+- [Sierra + UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.18.0/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · Use with Sierra and UTTAF to keep both pickups compatible with vehicle changes.
+- [Wagon return · UTTAF PAK](https://github.com/21baronth/uttaf/releases/download/v2.18.0/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · Use with Wagon and UTTAF, unless Kangaroo is installed.
 ## Combining all five mods
 
-Use UTTAF 2.17.1, Sierra 1.1.1, Wagon 1.0.0, Kangaroo 0.5.1 and Road Rituals 1.0.1. Current installers handle the full set automatically. Manual installs require four compatibility files alongside the five main PAKs.
+Use UTTAF 2.18.0, Sierra 1.1.1, Wagon 1.0.0, Kangaroo 0.8.2 and Road Rituals 1.0.1. The [Hub](https://21baronth.github.io/utsmods/#patch-finder) supplies four patches for this set.
 
-[Sierra + UTTAF PAK](https://github.com/21baronth/utssierra/releases/download/v1.1.1/UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak) · [Wagon return · UTTAF PAK](https://github.com/21baronth/utswagon/releases/download/v1.0.0/UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak) · [Kangaroo + UTTAF spare wheel PAK](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak) · [All five · Combined PAK](https://github.com/21baronth/uttaf/releases/download/v2.17.1/UnderTheSand_BaronCombined_v36.1_35_P.pak)
+- Sierra + UTTAF
+- Kangaroo + UTTAF spare wheel
+- Wagon + Kangaroo
+- Kangaroo + Road Rituals
 
-Remove Stock, Sierra104, Wagon + Kangaroo and Road Rituals + Kangaroo when using the full set. Keep the Kangaroo + UTTAF spare wheel patch. Other versions or mods that override these files may conflict.
+Remove BaronCombined, older Kangaroo adapters and all standalone Wagon return patches when using these five mods.
 
 ## Features
 
@@ -207,11 +214,10 @@ To roll back, close the game, move the new files out of Paks and restore the pre
 
 ## SHA-256 checksums
 
-- `UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.17.1_26_P.pak` · `fdecaaf7b24e75cbb92b6cd984247a92838eeb572732a7f25c3001077d176c6e`
-- `uttaf_v2.17.1_Installer.zip` · `9a4bdea954b82b96d43792d7d93b15347f79fc86494d1c6ce6b433b2c7d90ad8`
+- `UnderTheSand_BaronsUnderTheTweaksAndFixes_v2.18.0_26_P.pak` · `79e5f171ea44d3a3ba49f10ce953cf089d18bcac774e45093203d0b112218150`
+- `uttaf_v2.18.0_Installer.zip` · `e797f51aa8770c6c107c7a6ad6b5baf6d9891300732ee8ede11457a4b63c12a9`
 - `UnderTheSand_Sierra_v1.1.1_UTTAFbeta15_34_P.pak` · `b059f56fe335be61362e02a0c375a6058f286cdcbd3efbdb982f9317ea7f3b86`
 - `UnderTheSand_Wagon_Return_UTTAFBeta14or15_27_P.pak` · `5d41ca2a6db97ecd1a2303db22609c2c9bbb6adc9826fc5907901d87c69854ec`
-- `UnderTheSand_BaronCombined_v36.1_35_P.pak` · `54f835fab410074c3ef94a1732c20602977e775be56d788b42dd425c7da35ee8`
 
 - `UnderTheSand_Kangaroo_UTTAF17_Spare_42_P.pak` · `8cb034debd82a03b8084cfdf8fc7e244345f4301973083c03dfe38f0df1a513a`
 
